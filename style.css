@@ -1,0 +1,1066 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #07070a;
+  color: #ff69b4;
+  font-family: "Poppins", sans-serif;
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+  user-select: none;
+}
+
+/* MATRIX CANVAS */
+#matrixCanvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* KONTROL MUSIK DI POJOK KANAN ATAS */
+.music-pill {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: 500;
+  background: rgba(15, 15, 22, 0.9);
+  border: 1.5px solid #ff69b4;
+  border-radius: 30px;
+  padding: 7px 14px;
+  font-family: "Courier Prime", monospace;
+  font-size: 0.78rem;
+  color: #ffe6f0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  box-shadow: 0 0 15px rgba(255, 105, 180, 0.35);
+  transition: 0.25s;
+}
+
+.music-pill:hover {
+  background: #ff69b4;
+  color: #07070a;
+}
+
+/* CUSTOM TOAST NOTIFICATION (ANTI-STUCK) */
+.custom-toast {
+  position: fixed;
+  top: 22px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-100px);
+  background: #12121c;
+  border: 2px solid #ff69b4;
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-family: "Courier Prime", monospace;
+  font-size: 0.92rem;
+  z-index: 9999;
+  box-shadow: 0 10px 30px rgba(255, 105, 180, 0.45);
+  transition:
+    transform 0.35s ease,
+    opacity 0.35s ease;
+  opacity: 0;
+  pointer-events: none;
+  text-align: center;
+}
+
+.custom-toast.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+/* STAGES */
+.stage {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 10;
+  transition: opacity 0.7s ease;
+  padding: 15px;
+}
+
+.stage.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* --- STAGE 1: LOGIN --- */
+.login-box {
+  background: rgba(12, 12, 18, 0.92);
+  border: 2px solid #ff69b4;
+  border-radius: 14px;
+  padding: 35px 28px;
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 0 30px rgba(255, 105, 180, 0.3);
+  backdrop-filter: blur(8px);
+}
+
+.login-box h2 {
+  font-family: "Courier Prime", monospace;
+  font-size: 1.45rem;
+  margin-bottom: 8px;
+}
+
+.blink {
+  animation: blink 1s infinite;
+}
+@keyframes blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  51%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.subtitle {
+  font-size: 0.85rem;
+  color: #ffb6c1;
+  margin-bottom: 20px;
+}
+
+#loginForm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#loginForm input {
+  background: #000;
+  border: 1px solid #ff69b4;
+  color: #fff;
+  padding: 12px;
+  border-radius: 8px;
+  font-family: "Courier Prime", monospace;
+  outline: none;
+}
+
+#loginForm input:focus {
+  box-shadow: 0 0 12px rgba(255, 105, 180, 0.6);
+}
+
+#loginForm button {
+  background: #ff69b4;
+  color: #07070a;
+  font-weight: 700;
+  font-family: "Courier Prime", monospace;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#loginForm button:hover {
+  background: #ff1493;
+  color: #fff;
+}
+
+.hint {
+  margin-top: 15px;
+  font-size: 0.78rem;
+  color: #bbb;
+}
+
+/* --- STAGE 2: AUTO SCROLL --- */
+#scrollStage {
+  background: rgba(5, 5, 8, 0.88);
+}
+
+.scroll-wrapper {
+  width: 95%;
+  max-width: 680px;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+
+.scroll-content {
+  position: absolute;
+  top: 100vh;
+  width: 100%;
+  text-align: center;
+  padding-bottom: 120px;
+  will-change: transform;
+}
+
+.scroll-content p {
+  font-size: 1.12rem;
+  line-height: 1.95;
+  color: #ffe6f0;
+  margin-bottom: 30px;
+  font-weight: 300;
+}
+
+.scroll-content p.highlight {
+  color: #ff69b4;
+  font-weight: 600;
+  font-size: 1.25rem;
+  text-shadow: 0 0 12px rgba(255, 105, 180, 0.5);
+}
+
+.scroll-content p.farewell {
+  font-family: "Courier Prime", monospace;
+  font-style: italic;
+  color: #ffb6c1;
+  border-top: 1px dashed rgba(255, 105, 180, 0.45);
+  border-bottom: 1px dashed rgba(255, 105, 180, 0.45);
+  padding: 20px 12px;
+  margin-top: 35px;
+}
+
+.fade-top,
+.fade-bottom {
+  position: fixed;
+  left: 0;
+  width: 100%;
+  height: 16vh;
+  z-index: 15;
+  pointer-events: none;
+}
+.fade-top {
+  top: 0;
+  background: linear-gradient(to bottom, #07070a 25%, transparent);
+}
+.fade-bottom {
+  bottom: 0;
+  background: linear-gradient(to top, #07070a 25%, transparent);
+}
+
+/* --- STAGE 3: CAMERA BLANK & FLASH --- */
+#cameraStage {
+  background-color: #000000 !important;
+  z-index: 50;
+}
+
+.camera-icon {
+  font-size: 5.5rem;
+  transform: scale(0);
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  filter: drop-shadow(0 0 25px rgba(255, 255, 255, 0.7));
+}
+
+.camera-icon.show {
+  transform: scale(1);
+}
+
+.camera-icon.snap {
+  transform: scale(1.25);
+}
+
+.camera-hint {
+  margin-top: 15px;
+  font-family: "Courier Prime", monospace;
+  color: #999;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.camera-hint.show {
+  opacity: 1;
+}
+
+.flash-overlay {
+  position: fixed;
+  inset: 0;
+  background: #ffffff;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 9999;
+  transition: opacity 0.08s ease;
+}
+
+.flash-overlay.fade-out {
+  transition: opacity 1.3s ease-out;
+}
+
+/* --- STAGE 4: DIGICAM RETRO --- */
+.digicam-body {
+  background: linear-gradient(145deg, #2b2b36, #181820);
+  border: 3px solid #ff69b4;
+  border-radius: 22px;
+  padding: 18px 20px 22px;
+  width: 100%;
+  max-width: 440px;
+  box-shadow:
+    0 15px 40px rgba(0, 0, 0, 0.8),
+    0 0 25px rgba(255, 105, 180, 0.35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.digicam-top-bar {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  font-family: "Courier Prime", monospace;
+  font-size: 0.75rem;
+  color: #ffb6c1;
+  margin-bottom: 10px;
+}
+
+.digicam-screen {
+  position: relative;
+  width: 100%;
+  height: 290px;
+  background: #000;
+  border: 3px solid #111;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.digicam-screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(1.06) saturate(1.1);
+}
+
+.lcd-overlay-top,
+.lcd-overlay-bottom {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  justify-content: space-between;
+  font-family: "Courier Prime", monospace;
+  font-size: 0.8rem;
+  color: #00ff88;
+  text-shadow: 1px 1px 2px #000;
+  z-index: 5;
+}
+
+.lcd-overlay-top {
+  top: 8px;
+}
+.lcd-overlay-bottom {
+  bottom: 8px;
+  color: #ffae42;
+}
+.rec-dot {
+  color: #ff4d4d;
+  font-weight: bold;
+}
+
+.focus-bracket {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  z-index: 4;
+}
+.focus-bracket.tl {
+  top: 28px;
+  left: 28px;
+  border-right: none;
+  border-bottom: none;
+}
+.focus-bracket.tr {
+  top: 28px;
+  right: 28px;
+  border-left: none;
+  border-bottom: none;
+}
+.focus-bracket.bl {
+  bottom: 28px;
+  left: 28px;
+  border-right: none;
+  border-top: none;
+}
+.focus-bracket.br {
+  bottom: 28px;
+  right: 28px;
+  border-left: none;
+  border-top: none;
+}
+
+.digicam-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-top: 15px;
+  gap: 10px;
+}
+
+.cam-btn {
+  background: #111;
+  color: #ff69b4;
+  border: 1.5px solid #ff69b4;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-family: "Courier Prime", monospace;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.cam-btn:hover {
+  background: #ff69b4;
+  color: #000;
+}
+
+.cam-dial {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #333, #111);
+  border: 2px solid #666;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 0.65rem;
+  color: #ccc;
+  font-family: "Courier Prime", monospace;
+}
+
+.print-booth-btn {
+  margin-top: 16px;
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(90deg, #ff69b4, #ff1493);
+  color: #fff;
+  font-weight: 700;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(255, 20, 147, 0.5);
+  transition: transform 0.2s;
+}
+
+.print-booth-btn:hover {
+  transform: scale(1.02);
+}
+
+/* MODAL PILIH 5 FOTO */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.88);
+  z-index: 200;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.3s;
+  padding: 15px;
+}
+
+.modal-backdrop.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.select-box {
+  background: #12121a;
+  border: 2px solid #ff69b4;
+  border-radius: 16px;
+  padding: 20px;
+  width: 100%;
+  max-width: 560px;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+
+.select-box h3 {
+  color: #ff69b4;
+  margin-bottom: 5px;
+}
+
+.select-box p {
+  font-size: 0.82rem;
+  color: #ccc;
+  margin-bottom: 12px;
+}
+
+.photo-grid-selector {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  overflow-y: auto;
+  padding: 6px;
+  max-height: 55vh;
+}
+
+.grid-thumb {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: 0.2s;
+}
+
+.grid-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.grid-thumb.selected {
+  border-color: #00ff88;
+  transform: scale(0.95);
+  box-shadow: 0 0 12px rgba(0, 255, 136, 0.6);
+}
+
+.grid-thumb .badge-num {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background: #00ff88;
+  color: #000;
+  font-weight: bold;
+  font-size: 0.75rem;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: none;
+  justify-content: center;
+  align-items: center;
+}
+
+.grid-thumb.selected .badge-num {
+  display: flex;
+}
+
+.select-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.primary-btn,
+.secondary-btn {
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+}
+
+.primary-btn {
+  background: #ff69b4;
+  color: #000;
+}
+
+.primary-btn:disabled {
+  background: #444;
+  color: #888;
+  cursor: not-allowed;
+}
+
+.secondary-btn {
+  background: #222;
+  color: #fff;
+  border: 1px solid #555;
+}
+
+/* --- STAGE 5: KOLASE PHOTO BOOTH PAMERAN --- */
+#boothStage {
+  overflow-y: auto;
+}
+
+.booth-showcase {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 650px;
+  padding: 10px 0 30px;
+}
+
+.booth-title {
+  font-family: "Courier Prime", monospace;
+  font-size: 1.1rem;
+  margin-bottom: 14px;
+  color: #ffb6c1;
+}
+
+.booth-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  position: relative;
+}
+
+.side-plushies {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  font-size: 2.6rem;
+}
+
+.bounce-1 {
+  animation: floatPlush 2.5s infinite ease-in-out;
+}
+.bounce-2 {
+  animation: floatPlush 3s infinite ease-in-out 0.5s;
+}
+.bounce-3 {
+  animation: floatPlush 2.8s infinite ease-in-out 1s;
+}
+
+@keyframes floatPlush {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-5deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(5deg);
+  }
+}
+
+.photobooth-strip {
+  position: relative;
+  background: #fff9fb;
+  border: 4px solid #ff69b4;
+  border-radius: 12px;
+  padding: 14px 14px 36px;
+  width: 280px;
+  box-shadow: 0 15px 40px rgba(255, 105, 180, 0.45);
+  color: #222;
+  animation: stripDrop 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes stripDrop {
+  from {
+    transform: translateY(-70px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.strip-header,
+.strip-footer {
+  font-family: "Courier Prime", monospace;
+  font-size: 0.72rem;
+  font-weight: bold;
+  color: #ff1493;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.strip-footer {
+  justify-content: center;
+  margin-top: 10px;
+  margin-bottom: 0;
+}
+
+.strip-photos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.strip-photos img {
+  width: 100%;
+  height: 95px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1.5px solid #ffb6c1;
+}
+
+.strip-photos img:nth-child(5) {
+  grid-column: span 2;
+  height: 115px;
+}
+
+.corner-bouquet {
+  position: absolute;
+  bottom: -26px;
+  right: -32px;
+  width: 125px;
+  height: 132px;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.realistic-bouquet-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.next-stage-btn {
+  margin-top: 24px;
+  background: #ff69b4;
+  color: #07070a;
+  font-weight: 700;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 30px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(255, 105, 180, 0.5);
+  transition:
+    transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background 0.3s,
+    color 0.3s;
+}
+
+.next-stage-btn:hover {
+  background: #ff1493;
+  color: #fff;
+}
+
+/* --- STAGE 6: KOTAK KADO & KONFETI --- */
+#confettiCanvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+}
+
+.gift-container {
+  text-align: center;
+  z-index: 30;
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease;
+}
+
+.gift-container.hiding {
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+.gift-instruction {
+  font-size: 1.1rem;
+  color: #ffe4ee;
+  margin-bottom: 35px;
+  animation: pulseText 1.5s infinite alternate;
+}
+
+@keyframes pulseText {
+  from {
+    opacity: 0.7;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+.gift-box {
+  position: relative;
+  width: 150px;
+  height: 140px;
+  margin: 0 auto;
+  cursor: pointer;
+  animation: shakeGift 2s infinite;
+}
+
+@keyframes shakeGift {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(-5deg);
+  }
+  40% {
+    transform: rotate(5deg);
+  }
+  60% {
+    transform: rotate(-3deg);
+  }
+  80% {
+    transform: rotate(3deg);
+  }
+}
+
+.gift-lid {
+  position: absolute;
+  top: 0;
+  left: -8px;
+  width: 166px;
+  height: 36px;
+  background: linear-gradient(135deg, #ff1493, #ff69b4);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  z-index: 3;
+  transition:
+    transform 0.7s ease-out,
+    opacity 0.7s ease-out;
+}
+
+.gift-lid.open {
+  transform: translateY(-95px) rotate(-22deg);
+  opacity: 0;
+}
+
+.ribbon-bow {
+  position: absolute;
+  top: -28px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 2.4rem;
+}
+
+.gift-body {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 150px;
+  height: 110px;
+  background: linear-gradient(135deg, #ff69b4, #d81b60);
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 10px 30px rgba(255, 105, 180, 0.5);
+  display: flex;
+  justify-content: center;
+}
+
+.ribbon-vertical {
+  width: 26px;
+  height: 100%;
+  background: #fff0f5;
+}
+
+.gift-reveal {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  z-index: 40;
+  max-width: 480px;
+  animation: popReveal 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes popReveal {
+  from {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.big-bouquet-wrapper {
+  width: 255px;
+  height: 270px;
+}
+
+.exotic-note {
+  background: rgba(15, 15, 22, 0.9);
+  border: 1.5px solid #ff69b4;
+  border-radius: 14px;
+  padding: 16px 22px;
+  margin-top: 8px;
+  box-shadow: 0 0 20px rgba(255, 105, 180, 0.3);
+}
+
+.exotic-note p {
+  font-size: 1.02rem;
+  color: #ffe4ee;
+  line-height: 1.6;
+  font-style: italic;
+}
+
+.dodge-area {
+  position: relative;
+  min-height: 85px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.dodge-hint {
+  font-size: 0.85rem;
+  color: #ffb6c1;
+  margin-top: 8px;
+  min-height: 20px;
+  font-family: "Courier Prime", monospace;
+}
+
+.dodge-btn {
+  margin-top: 8px;
+  position: relative;
+  z-index: 95;
+}
+
+/* --- STAGE 7: PESAN TERAKHIR --- */
+.final-card {
+  background: rgba(12, 12, 18, 0.94);
+  border: 2px solid #ff69b4;
+  border-radius: 14px;
+  width: 100%;
+  max-width: 600px;
+  box-shadow: 0 0 35px rgba(255, 105, 180, 0.4);
+  z-index: 30;
+  overflow: hidden;
+}
+
+.paper-header {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: rgba(255, 105, 180, 0.18);
+  border-bottom: 1px solid #ff69b4;
+  font-family: "Courier Prime", monospace;
+  font-size: 0.85rem;
+}
+
+.final-card-body {
+  padding: 25px;
+  text-align: left;
+  min-height: 220px;
+  max-height: 68vh;
+  overflow-y: auto;
+}
+
+#finalTypedMessage {
+  font-size: 1.05rem;
+  line-height: 1.9;
+  color: #ffe6f0;
+  white-space: pre-wrap;
+}
+
+/* --- STAGE 8: HALAMAN THANKS YA KAK --- */
+#thanksStage {
+  background: radial-gradient(circle at center, #1b1020 0%, #07070a 100%);
+  z-index: 70;
+}
+
+.thanks-box {
+  background: rgba(15, 15, 22, 0.92);
+  border: 2px solid #ff69b4;
+  border-radius: 20px;
+  padding: 40px 30px;
+  max-width: 460px;
+  text-align: center;
+  box-shadow: 0 0 40px rgba(255, 105, 180, 0.35);
+}
+
+.thanks-badge {
+  font-family: "Courier Prime", monospace;
+  font-size: 0.8rem;
+  color: #00ff88;
+  margin-bottom: 12px;
+  letter-spacing: 2px;
+}
+
+.thanks-box h1 {
+  font-size: 2.2rem;
+  color: #ff69b4;
+  margin-bottom: 14px;
+  text-shadow: 0 0 15px rgba(255, 105, 180, 0.5);
+}
+
+.thanks-box p {
+  color: #ffe6f0;
+  font-size: 1rem;
+  line-height: 1.7;
+  margin-bottom: 26px;
+}
+
+.replay-btn {
+  background: transparent;
+  color: #ffb6c1;
+  border: 1.5px solid #ff69b4;
+  padding: 10px 22px;
+  border-radius: 25px;
+  font-family: "Courier Prime", monospace;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.replay-btn:hover {
+  background: #ff69b4;
+  color: #000;
+}
+
+/* --- MASKOT PANDA JALAN-JALAN & ENDING TRANSISI --- */
+.walking-panda-container {
+  position: fixed;
+  bottom: 12px;
+  left: 0;
+  z-index: 150;
+  pointer-events: none;
+  display: none;
+  transform-origin: center center;
+}
+
+.panda-walker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.panda-speech {
+  background: #ffffff;
+  color: #111111;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 14px;
+  margin-bottom: 4px;
+  border: 1.5px solid #ff69b4;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  white-space: nowrap;
+}
+
+.panda-svg {
+  width: 78px;
+  height: 78px;
+  animation: pandaWaddle 0.6s infinite alternate ease-in-out;
+}
+
+@keyframes pandaWaddle {
+  from {
+    transform: rotate(-6deg) translateY(0);
+  }
+  to {
+    transform: rotate(6deg) translateY(-4px);
+  }
+}
+
+@media (max-width: 500px) {
+  .side-plushies {
+    font-size: 1.9rem;
+    gap: 18px;
+  }
+  .photobooth-strip {
+    width: 235px;
+  }
+  .strip-photos img {
+    height: 80px;
+  }
+}
