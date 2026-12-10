@@ -6,7 +6,7 @@ const CREDENTIALS = {
   pass: "HACKER",
 };
 
-// ✏️ EDIT PESAN TERAKHIR KAMU SENDIRI DI DALAM TANDA BACKTICK (`halo kak hackers udah tau semuanya kan udah lega kan senam udah selesai tinggal beberapa bulan lagi habis puasa kamu lulus wah, nanti habis ini lanjut ke univ mana bakal ninggalin gunung kidul berapa lama ya. di mana pun kamu lanjut besok jangan lupa ya sama gunung kidul dengan walang goreng nya, puthul, tiwul. pokoknya inget in sakwetan mbantul pake M ya Mbantul. makasih ya udah mau buka ini `) DI BAWAH INI:
+// ✏️ EDIT PESAN TERAKHIR KAMU SENDIRI DI DALAM TANDA BACKTICK (halo kak hackers udah tau semuanya kan udah lega kan senam udah selesai tinggal beberapa bulan lagi habis puasa kamu lulus wah, nanti habis ini lanjut ke univ mana bakal ninggalin gunung kidul berapa lama ya. di mana pun kamu lanjut besok jangan lupa ya sama gunung kidul dengan walang goreng nya, puthul, tiwul. pokoknya inget in sakwetan mbantul pake M ya Mbantul. makasih ya udah mau buka ini ) DI BAWAH INI:
 const FINAL_FAREWELL_TEXT = `Makasih ya sudah mau buka dan baca semuanya sampai titik ini.
 
 Aku mau bilang jujur: setelah ini, aku sudah nggak mau isengin kamu lagi. Bukan karena marah atau kecewa, tapi karena aku sadar kamu butuh ruang seluas-luasnya buat belajar dan fokus mengejar masa depanmu.
@@ -36,7 +36,7 @@ const ALL_PHOTOS = [
   { src: "./img/foto15.jpg", caption: "POSE terbaik" },
   { src: "./img/foto16.jpg", caption: "BALINES MOMENT" },
   { src: "./img/foto17.jpg", caption: "HAH SORE ISTRI MASA??" },
-  { src: "./img/foto18.jpg", caption: "Keep smiling" },
+  { src: "./img/foto18.jpg", caption: "POSE ANDALAN ✌🏻✌🏻" },
   { src: "./img/foto19.jpg", caption: "DUO INI LAGI" },
   { src: "./img/foto20.jpg", caption: "KONSUM GROUP 🤍" },
    { src: "./img/foto21.jpg", caption: "HEBATT" },
