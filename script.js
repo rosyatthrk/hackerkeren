@@ -629,7 +629,7 @@ function triggerPandaEndingTransition() {
   pandaContainer.style.display = "block";
   pandaContainer.style.opacity = "1";
   speech.style.transform = "scaleX(1)";
-  speech.textContent = "Semangat ya HACKER! Ini buat kamu 💐🐼";
+  speech.textContent = "Semangat ya Kak Hacker! Ini buat kamu 💐🐼";
 
   if (heldBouquet) {
     heldBouquet.classList.add("visible");
@@ -648,7 +648,9 @@ function triggerPandaEndingTransition() {
   }, 2200);
 
   setTimeout(() => {
+    spawnThankYouPandas();
     switchStage("finalStage", "thanksStage");
+
     pandaContainer.style.transition = "opacity 0.7s ease";
     pandaContainer.style.opacity = "0";
     setTimeout(() => {
@@ -657,6 +659,69 @@ function triggerPandaEndingTransition() {
   }, 3500);
 }
 
+function spawnThankYouPandas() {
+  const thanksStage = document.getElementById("thanksStage");
+  if (!thanksStage) return;
+
+  let bgContainer = document.getElementById("thanksPandaBg");
+  if (!bgContainer) {
+    bgContainer = document.createElement("div");
+    bgContainer.id = "thanksPandaBg";
+    bgContainer.className = "thanks-panda-bg";
+    thanksStage.insertBefore(bgContainer, thanksStage.firstChild);
+  }
+  bgContainer.innerHTML = "";
+
+  const positions = [
+    { top: "6%", left: "6%", delay: "0s" },
+    { top: "8%", right: "7%", delay: "0.4s" },
+    { top: "24%", left: "16%", delay: "0.8s" },
+    { top: "22%", right: "15%", delay: "0.2s" },
+    { bottom: "22%", left: "8%", delay: "0.6s" },
+    { bottom: "24%", right: "9%", delay: "1.0s" },
+    { bottom: "6%", left: "22%", delay: "0.3s" },
+    { bottom: "7%", right: "20%", delay: "0.7s" }
+  ];
+
+  positions.forEach((pos, index) => {
+    const item = document.createElement("div");
+    item.className = "bg-panda-item";
+    item.style.animationDelay = pos.delay;
+    if (pos.top) item.style.top = pos.top;
+    if (pos.bottom) item.style.bottom = pos.bottom;
+    if (pos.left) item.style.left = pos.left;
+    if (pos.right) item.style.right = pos.right;
+
+    const text = index % 2 === 0 ? "Ati-ati yen kangen kabari 🐼👋" : "Dadah Kak Hacker! 👋🤍";
+
+    item.innerHTML = `
+      <div class="bg-panda-speech">${text}</div>
+      <svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="70" cy="128" rx="34" ry="7" fill="rgba(0,0,0,0.35)"/>
+        <circle cx="38" cy="34" r="16" fill="#18181f"/>
+        <circle cx="102" cy="34" r="16" fill="#18181f"/>
+        <ellipse cx="32" cy="92" rx="12" ry="19" fill="#18181f" transform="rotate(22 32 92)"/>
+        <ellipse class="panda-waving-arm" cx="114" cy="76" rx="12" ry="20" fill="#18181f"/>
+        <ellipse cx="50" cy="118" rx="13" ry="15" fill="#18181f"/>
+        <ellipse cx="90" cy="118" rx="13" ry="15" fill="#18181f"/>
+        <ellipse cx="50" cy="121" rx="7" ry="6" fill="#ffb6c1" opacity="0.6"/>
+        <ellipse cx="90" cy="121" rx="7" ry="6" fill="#ffb6c1" opacity="0.6"/>
+        <ellipse cx="70" cy="96" rx="35" ry="30" fill="#ffffff" stroke="#222" stroke-width="2"/>
+        <path d="M36 86 Q70 105 104 86" fill="none" stroke="#18181f" stroke-width="11" stroke-linecap="round"/>
+        <ellipse cx="70" cy="56" rx="42" ry="35" fill="#ffffff" stroke="#222" stroke-width="2"/>
+        <ellipse cx="51" cy="54" rx="12" ry="14" fill="#18181f" transform="rotate(-15 51 54)"/>
+        <ellipse cx="89" cy="54" rx="12" ry="14" fill="#18181f" transform="rotate(15 89 54)"/>
+        <circle cx="53" cy="52" r="4.5" fill="#ffffff"/>
+        <circle cx="87" cy="52" r="4.5" fill="#ffffff"/>
+        <ellipse cx="38" cy="66" rx="7" ry="4" fill="#ff7aa2" opacity="0.85"/>
+        <ellipse cx="102" cy="66" rx="7" ry="4" fill="#ff7aa2" opacity="0.85"/>
+        <ellipse cx="70" cy="63" rx="6" ry="4" fill="#1a1a1a"/>
+        <path d="M62 70 Q70 77 78 70" fill="none" stroke="#1a1a1a" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+    `;
+    bgContainer.appendChild(item);
+  });
+}
 
 // ========================================================
 // 9. STAGE 7: PESAN PENUTUP AKHIR (JEDA 4 DETIK SETELAH MENTOK)
