@@ -1078,3 +1078,55 @@ body {
     height: 80px;
   }
 }
+/* BUKET YANG DIBAWA PANDA & TRANSISI AMBIL DARI KOTAK KADO */
+.big-bouquet-wrapper {
+  width: 265px;
+  height: 295px;
+  transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.65s ease;
+}
+
+.big-bouquet-wrapper.taken-by-panda {
+  transform: translateY(130px) scale(0.25);
+  opacity: 0;
+}
+
+.panda-body-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.panda-held-bouquet {
+  position: absolute;
+  right: -34px;
+  bottom: 8px;
+  width: 66px;
+  height: 76px;
+  object-fit: contain;
+  display: none;
+  z-index: 12;
+  transform: rotate(14deg);
+  filter: drop-shadow(0 4px 10px rgba(255, 105, 180, 0.55));
+  animation: bouquetBob 0.6s infinite alternate ease-in-out;
+  transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.panda-held-bouquet.visible {
+  display: block;
+}
+
+/* Posisi buket saat ending: panda menyodorkan buket besar ke depan tengah */
+.panda-held-bouquet.presenting {
+  right: 50%;
+  bottom: 4px;
+  width: 96px;
+  height: 110px;
+  transform: translateX(50%) rotate(0deg) scale(1.15);
+  animation: none;
+}
+
+@keyframes bouquetBob {
+  from { transform: rotate(10deg) translateY(0); }
+  to { transform: rotate(18deg) translateY(-4px); }
+}
