@@ -1185,3 +1185,8 @@ body {
   from { transform: translateY(0) rotate(-4deg); }
   to { transform: translateY(-10px) rotate(4deg); }
 }
+
+/* BUAT BACKGROUND HALAMAN TERIMA KASIH TRANSPARAN AGAR MATRIX KELIHATAN */
+#thanksStage {
+  background: rgba(0, 0, 0, 0.35) !important;
+}
