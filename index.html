@@ -25,136 +25,141 @@
     <!-- Notifikasi Custom Anti-Stuck (Pengganti SweetAlert) -->
     <div id="customToast" class="custom-toast"></div>
 
-    <!-- Maskot Panda Jalan-Jalan & Ending Transisi -->
+    <!-- Maskot Panda Jalan-Jalan (Bisa Membawa Buket) & Ending Transisi -->
     <div id="walkingPandaContainer" class="walking-panda-container">
       <div class="panda-walker" id="pandaWalkerInner">
-        <div class="panda-speech" id="pandaSpeech">Semangat terus ya! 🐼✨</div>
-        <svg
-          class="panda-svg"
-          viewBox="0 0 140 140"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <defs>
-            <radialGradient id="pandaFur" cx="45%" cy="35%" r="65%">
-              <stop offset="0%" stop-color="#ffffff" />
-              <stop offset="75%" stop-color="#f2f2f5" />
-              <stop offset="100%" stop-color="#d8d8e0" />
-            </radialGradient>
-            <radialGradient id="pandaDark" cx="35%" cy="35%" r="70%">
-              <stop offset="0%" stop-color="#3a3a42" />
-              <stop offset="100%" stop-color="#141418" />
-            </radialGradient>
-          </defs>
-          <ellipse cx="70" cy="128" rx="34" ry="7" fill="rgba(0,0,0,0.35)" />
-          <circle cx="38" cy="34" r="16" fill="url(#pandaDark)" />
-          <circle cx="102" cy="34" r="16" fill="url(#pandaDark)" />
-          <ellipse
-            cx="32"
-            cy="92"
-            rx="12"
-            ry="19"
-            fill="url(#pandaDark)"
-            transform="rotate(22 32 92)"
-          />
-          <ellipse
-            cx="108"
-            cy="92"
-            rx="12"
-            ry="19"
-            fill="url(#pandaDark)"
-            transform="rotate(-22 108 92)"
-          />
-          <ellipse cx="50" cy="118" rx="13" ry="15" fill="url(#pandaDark)" />
-          <ellipse cx="90" cy="118" rx="13" ry="15" fill="url(#pandaDark)" />
-          <ellipse
-            cx="50"
-            cy="121"
-            rx="7"
-            ry="6"
-            fill="#ffb6c1"
-            opacity="0.6"
-          />
-          <ellipse
-            cx="90"
-            cy="121"
-            rx="7"
-            ry="6"
-            fill="#ffb6c1"
-            opacity="0.6"
-          />
-          <ellipse
-            cx="70"
-            cy="96"
-            rx="35"
-            ry="30"
-            fill="url(#pandaFur)"
-            stroke="#222"
-            stroke-width="2"
-          />
-          <path
-            d="M36 86 Q70 105 104 86"
-            fill="none"
-            stroke="url(#pandaDark)"
-            stroke-width="11"
-            stroke-linecap="round"
-          />
-          <ellipse
-            cx="70"
-            cy="56"
-            rx="42"
-            ry="35"
-            fill="url(#pandaFur)"
-            stroke="#222"
-            stroke-width="2"
-          />
-          <ellipse
-            cx="51"
-            cy="54"
-            rx="12"
-            ry="14"
-            fill="url(#pandaDark)"
-            transform="rotate(-15 51 54)"
-          />
-          <ellipse
-            cx="89"
-            cy="54"
-            rx="12"
-            ry="14"
-            fill="url(#pandaDark)"
-            transform="rotate(15 89 54)"
-          />
-          <circle cx="53" cy="52" r="4.5" fill="#ffffff" />
-          <circle cx="87" cy="52" r="4.5" fill="#ffffff" />
-          <circle cx="54.5" cy="50.5" r="1.8" fill="#ffb6c1" />
-          <circle cx="85.5" cy="50.5" r="1.8" fill="#ffb6c1" />
-          <ellipse
-            cx="38"
-            cy="66"
-            rx="7"
-            ry="4"
-            fill="#ff7aa2"
-            opacity="0.85"
-          />
-          <ellipse
-            cx="102"
-            cy="66"
-            rx="7"
-            ry="4"
-            fill="#ff7aa2"
-            opacity="0.85"
-          />
-          <ellipse cx="70" cy="63" rx="6" ry="4" fill="#1a1a1a" />
-          <path
-            d="M62 70 Q70 77 78 70"
-            fill="none"
-            stroke="#1a1a1a"
-            stroke-width="2.4"
-            stroke-linecap="round"
-          />
-        </svg>
+        <div class="panda-speech" id="pandaSpeech">Bentar ya, aku bawain buketnya! 🐼</div>
+        <div class="panda-body-wrap">
+          <!-- Buket yang dibawa panda (muncul setelah 4 detik dari kotak kado) -->
+          <img id="pandaHeldBouquet" src="./img/buket-panda.png" alt="Buket" class="panda-held-bouquet" />
+          <svg
+            class="panda-svg"
+            viewBox="0 0 140 140"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <defs>
+              <radialGradient id="pandaFur" cx="45%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="75%" stop-color="#f2f2f5" />
+                <stop offset="100%" stop-color="#d8d8e0" />
+              </radialGradient>
+              <radialGradient id="pandaDark" cx="35%" cy="35%" r="70%">
+                <stop offset="0%" stop-color="#3a3a42" />
+                <stop offset="100%" stop-color="#141418" />
+              </radialGradient>
+            </defs>
+            <ellipse cx="70" cy="128" rx="34" ry="7" fill="rgba(0,0,0,0.35)" />
+            <circle cx="38" cy="34" r="16" fill="url(#pandaDark)" />
+            <circle cx="102" cy="34" r="16" fill="url(#pandaDark)" />
+            <ellipse
+              cx="32"
+              cy="92"
+              rx="12"
+              ry="19"
+              fill="url(#pandaDark)"
+              transform="rotate(22 32 92)"
+            />
+            <ellipse
+              cx="108"
+              cy="92"
+              rx="12"
+              ry="19"
+              fill="url(#pandaDark)"
+              transform="rotate(-22 108 92)"
+            />
+            <ellipse cx="50" cy="118" rx="13" ry="15" fill="url(#pandaDark)" />
+            <ellipse cx="90" cy="118" rx="13" ry="15" fill="url(#pandaDark)" />
+            <ellipse
+              cx="50"
+              cy="121"
+              rx="7"
+              ry="6"
+              fill="#ffb6c1"
+              opacity="0.6"
+            />
+            <ellipse
+              cx="90"
+              cy="121"
+              rx="7"
+              ry="6"
+              fill="#ffb6c1"
+              opacity="0.6"
+            />
+            <ellipse
+              cx="70"
+              cy="96"
+              rx="35"
+              ry="30"
+              fill="url(#pandaFur)"
+              stroke="#222"
+              stroke-width="2"
+            />
+            <path
+              d="M36 86 Q70 105 104 86"
+              fill="none"
+              stroke="url(#pandaDark)"
+              stroke-width="11"
+              stroke-linecap="round"
+            />
+            <ellipse
+              cx="70"
+              cy="56"
+              rx="42"
+              ry="35"
+              fill="url(#pandaFur)"
+              stroke="#222"
+              stroke-width="2"
+            />
+            <ellipse
+              cx="51"
+              cy="54"
+              rx="12"
+              ry="14"
+              fill="url(#pandaDark)"
+              transform="rotate(-15 51 54)"
+            />
+            <ellipse
+              cx="89"
+              cy="54"
+              rx="12"
+              ry="14"
+              fill="url(#pandaDark)"
+              transform="rotate(15 89 54)"
+            />
+            <circle cx="53" cy="52" r="4.5" fill="#ffffff" />
+            <circle cx="87" cy="52" r="4.5" fill="#ffffff" />
+            <circle cx="54.5" cy="50.5" r="1.8" fill="#ffb6c1" />
+            <circle cx="85.5" cy="50.5" r="1.8" fill="#ffb6c1" />
+            <ellipse
+              cx="38"
+              cy="66"
+              rx="7"
+              ry="4"
+              fill="#ff7aa2"
+              opacity="0.85"
+            />
+            <ellipse
+              cx="102"
+              cy="66"
+              rx="7"
+              ry="4"
+              fill="#ff7aa2"
+              opacity="0.85"
+            />
+            <ellipse cx="70" cy="63" rx="6" ry="4" fill="#1a1a1a" />
+            <path
+              d="M62 70 Q70 77 78 70"
+              fill="none"
+              stroke="#1a1a1a"
+              stroke-width="2.4"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
       </div>
     </div>
 
+    
     <!-- Audio Files -->
     <audio
       id="loginSong"
