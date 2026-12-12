@@ -9,9 +9,15 @@ const CREDENTIALS = {
 // ✏️ EDIT PESAN TERAKHIR KAMU SENDIRI DI DALAM TANDA BACKTICK (` ... `) DI BAWAH INI:
 const FINAL_FAREWELL_TEXT = `Makasih ya sudah mau buka dan baca semuanya sampai titik ini.
 
-Aku mau bilang jujur: setelah ini, aku sudah nggak mau ngejar kamu lagi. Bukan karena marah atau kecewa, tapi karena aku sadar kamu butuh ruang seluas-luasnya buat belajar dan fokus mengejar masa depanmu.
+Aku mau bilang : setelah ini, aku sudah nggak mau isengin kamu lagi. Bukan karena marah atau kecewa, tapi karena aku sadar kamu butuh ruang seluas-luasnya buat belajar dan fokus mengejar masa depanmu.
 
-Ke depannya kita mungkin bakal jadi jauh lebih jarang ketemu, bahkan mungkin nggak akan ketemu lagi kecuali karena ketidaksengajaan. Jadi aku juga sudah nggak mau ngarep apa-apa lagi.
+jadi aku minta tolong jangan tmbah menarik ya, jangan senyum kalo ketemu, jangan judes juga, pokok nya kalo ketemu tutup muka aja.
+
+dan aku minta cuma satu sering' live tiktok ya, up story, follwo aku ya biar aku bisa liat dari super jauhhh dan kalo aku nonton mau palkai real akun atau fake.
+
+sapa aku dengan nama "HACKER" ya jangan sebut nama asli.
+
+Ke depannya kita mungkin bakal jadi jauh lebih jarang ketemu, bahkan mungkin nggak akan ketemu.  lagi kecuali karena ketidaksengajaan. Jadi aku juga sudah nggak mau ngarep apa-apa lagi.
 
 Makasih banyak untuk semua pengalaman, cerita, dan pelajaran berharganya. Makasih untuk semuanya. Tetap jadi Kak Hacker yang hebat ya! 🤍`;
 
@@ -254,7 +260,7 @@ document.getElementById("loginForm").addEventListener("submit", (e) => {
       startAutoScroll();
     }, 900);
   } else {
-    showToast("❌ Akses Ditolak! Username & password harus HACKER", 2400);
+    showToast("❌ Akses Ditolak! Username & password yang aku sematin", 2400);
   }
 });
 
@@ -576,7 +582,7 @@ function sendPandaToFetchBouquet() {
     if (isEndingTriggered) return;
     if (bigBouquet) bigBouquet.classList.add("taken-by-panda");
     if (heldBouquet) heldBouquet.classList.add("visible");
-    speech.textContent = "Dapet! Aku jagain buketnya ya Kak 💐";
+    speech.textContent = "Dapet! Aku jagain dulu buketnya ya Kak 💐";
 
     setTimeout(() => {
       if (!isEndingTriggered) {
