@@ -164,11 +164,19 @@ document.addEventListener("keydown", triggerFirstAudio, { once: true });
 // ========================================================
 // 3. INJECT BUKET REALISTIS & MATRIX BACKGROUND
 // ========================================================
+// RENDER GAMBAR BUKET ASLI (ANTI-DOBEL & PAKAI GAMBAR BUKET-PANDA.PNG)
 function renderBouquets() {
-  const tpl = document.getElementById("realisticBouquetTemplate");
-  if (!tpl) return;
-  document.getElementById("boothCornerBouquet").appendChild(tpl.content.cloneNode(true));
-  document.getElementById("mainGiftBouquet").appendChild(tpl.content.cloneNode(true));
+  const boothBox = document.getElementById("boothCornerBouquet");
+  const giftBox = document.getElementById("mainGiftBouquet");
+
+  const imgHTML = `<img src="./img/buket-panda.png" alt="Buket Congratulations Nadhifa Rachma Magfirah" style="width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 8px 18px rgba(255, 105, 180, 0.45));">`;
+
+  if (boothBox) {
+    boothBox.innerHTML = imgHTML;
+  }
+  if (giftBox) {
+    giftBox.innerHTML = imgHTML;
+  }
 }
 
 function initMatrix() {
