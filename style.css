@@ -1130,3 +1130,58 @@ body {
   from { transform: rotate(10deg) translateY(0); }
   to { transform: rotate(18deg) translateY(-4px); }
 }
+/* ANIMASI TANGAN PANDA MELAMBAI (DADAH) */
+@keyframes pandaWaveHand {
+  0%, 100% { transform: rotate(-22deg); }
+  50% { transform: rotate(-72deg); }
+}
+
+.panda-waving-arm {
+  transform-origin: 108px 82px;
+  animation: pandaWaveHand 0.55s infinite ease-in-out;
+}
+
+/* BACKGROUND BANYAK PANDA DI HALAMAN TERIMA KASIH */
+.thanks-panda-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.thanks-box {
+  position: relative;
+  z-index: 10;
+}
+
+.bg-panda-item {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: floatBgPanda 3s infinite ease-in-out alternate;
+}
+
+.bg-panda-speech {
+  background: #ffffff;
+  color: #111111;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 12px;
+  margin-bottom: 3px;
+  border: 1.5px solid #ff69b4;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+  white-space: nowrap;
+}
+
+.bg-panda-item svg {
+  width: 72px;
+  height: 72px;
+}
+
+@keyframes floatBgPanda {
+  from { transform: translateY(0) rotate(-4deg); }
+  to { transform: translateY(-10px) rotate(4deg); }
+}
