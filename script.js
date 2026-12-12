@@ -18,26 +18,26 @@ Makasih banyak untuk semua pengalaman, cerita, dan pelajaran berharganya. Makasi
 
 // Daftar 20+ Foto untuk Digicam & Photo Booth
 const ALL_PHOTOS = [
-  { src: "./img/foto1.jpg", caption: "Awal kenal ✨" },
-  { src: "./img/foto2.jpg", caption: "Kak Hacker" },
-  { src: "./img/foto3.jpg", caption: "Kontingen Classmeet" },
-  { src: "./img/foto4.jpg", caption: "Si paling sibuk" },
-  { src: "./img/foto5.jpg", caption: "Pejuang OSIS" },
-  { src: "./img/foto6.jpg", caption: "Momen EXOTIC" },
-  { src: "./img/foto7.jpg", caption: "Anak IPA Murni" },
-  { src: "./img/foto8.jpg", caption: "Vario AB 5576 MM" },
-  { src: "./img/foto9.jpg", caption: "Senyum andalan" },
-  { src: "./img/foto10.jpg", caption: "Momen random" },
-  { src: "./img/foto11.jpg", caption: "Utas vibes" },
-  { src: "./img/foto12.jpg", caption: "Aud memories" },
-  { src: "./img/foto13.jpg", caption: "Pejuang AGIT" },
-  { src: "./img/foto14.jpg", caption: "Habis latihan" },
-  { src: "./img/foto15.jpg", caption: "Candid terbaik" },
-  { src: "./img/foto16.jpg", caption: "Keren terus!" },
-  { src: "./img/foto17.jpg", caption: "Always shining" },
-  { src: "./img/foto18.jpg", caption: "Keep smiling" },
-  { src: "./img/foto19.jpg", caption: "Good luck!" },
-  { src: "./img/foto20.jpg", caption: "Archive #20 🤍" }
+  { src: "./img/foto1.jpg", caption: "DUO INI ✨" },
+  { src: "./img/foto2.jpg", caption: "SANG HACKER" },
+  { src: "./img/foto3.jpg", caption: "INTEL EXO" },
+  { src: "./img/foto4.jpg", caption: "KOOR DI TENGAH" },
+  { src: "./img/foto5.jpg", caption: "KONTINGEN GABREZZ" },
+  { src: "./img/foto6.jpg", caption: "ALO GYUSS" },
+  { src: "./img/foto7.jpg", caption: "AKU OSIS" },
+  { src: "./img/foto8.jpg", caption: "APEL MEMORIES" },
+  { src: "./img/foto9.jpg", caption: "SENYUM ANDALAN CNTK" },
+  { src: "./img/foto10.jpg", caption: "AWAS AGIT TAKUTDI GIGIT" },
+  { src: "./img/foto11.jpg", caption: "PERTANDA MAU LULUS NIH" },
+  { src: "./img/foto12.jpg", caption: "IHIRRRR" },
+  { src: "./img/foto13.jpg", caption: "MECUCU NICH" },
+  { src: "./img/foto14.jpg", caption: "APOTIK TUTUP SEHHH" },
+  { src: "./img/foto15.jpg", caption: "INI MALAIKAT YA" },
+  { src: "./img/foto16.jpg", caption: "BALINES MOMENT" },
+  { src: "./img/foto17.jpg", caption: "HAH!! SORE ISTRI DARI MASA ??" },
+  { src: "./img/foto18.jpg", caption: "POSE ANDALAN ✌️✌️" },
+  { src: "./img/foto19.jpg", caption: "YAH DUO INI LAGI " },
+  { src: "./img/foto20.jpg", caption: "KONSUM GROUP ??" }
 ];
 
 // Teks Auto-Scroll (Setelah Login)
@@ -451,7 +451,11 @@ document.getElementById("giftBox").addEventListener("click", () => {
     reveal.style.display = "flex";
 
     launchSideConfetti();
-    startWalkingPanda();
+
+    // Setelah 4 detik buket keluar dari kado, panda datang dari samping mengambil buketnya!
+    setTimeout(() => {
+      sendPandaToFetchBouquet();
+    }, 4000);
   }, 850);
 });
 
@@ -503,7 +507,7 @@ function launchSideConfetti() {
   animateConfetti();
 }
 
-// INTERAKSI: Tombol "Baca Pesan Terakhir" berpindah 3 kali saat diklik
+// INTERAKSI: Tombol "Baca Pesan Terakhir" berpindah 3 kali saat diklik (TETAP ADA)
 let dodgeCount = 0;
 const dodgeMessages = [
   "Eits, kurang cepet Kak Hacker! Coba klik lagi 😜",
@@ -533,31 +537,65 @@ toFinalBtn.addEventListener("click", () => {
 
 
 // ========================================================
-// 8. MASKOT PANDA JALAN-JALAN & ENDING KE TENGAH LAYAR
+// 8. PANDA AMBIL BUKET -> BAWA JALAN -> ENDING KASIH BUKET
 // ========================================================
 let pandaWalkInterval = null;
 let pandaSpeechInterval = null;
 let pandaPosX = -100;
 let pandaDir = 1;
+let isEndingTriggered = false;
 
-function startWalkingPanda() {
+function sendPandaToFetchBouquet() {
+  if (isEndingTriggered) return;
+
   const pandaContainer = document.getElementById("walkingPandaContainer");
   const speech = document.getElementById("pandaSpeech");
+  const bigBouquet = document.getElementById("mainGiftBouquet");
+  const heldBouquet = document.getElementById("pandaHeldBouquet");
+
   pandaContainer.style.display = "block";
-  pandaPosX = -100;
+  pandaContainer.style.opacity = "1";
+  pandaPosX = -110;
+  pandaDir = 1;
+  speech.textContent = "Permisi, aku bawain buketnya ya! 🐼";
+  speech.style.transform = "scaleX(1)";
+
+  const targetX = window.innerWidth / 2 - 45;
+  pandaContainer.style.transition = "transform 1.6s ease-out";
+  pandaContainer.style.transform = `translateX(${targetX}px) scaleX(1)`;
+
+  setTimeout(() => {
+    if (isEndingTriggered) return;
+    if (bigBouquet) bigBouquet.classList.add("taken-by-panda");
+    if (heldBouquet) heldBouquet.classList.add("visible");
+    speech.textContent = "Dapet! Aku jagain buketnya ya Kak 💐";
+
+    setTimeout(() => {
+      if (!isEndingTriggered) {
+        startWalkingPandaWithBouquet(targetX);
+      }
+    }, 900);
+  }, 1600);
+}
+
+function startWalkingPandaWithBouquet(startX) {
+  const pandaContainer = document.getElementById("walkingPandaContainer");
+  const speech = document.getElementById("pandaSpeech");
+  pandaContainer.style.transition = "none";
+  pandaPosX = startX;
   pandaDir = 1;
 
   const speeches = [
-    "Semangat terus ya! 🐼✨",
+    "Semangat terus ya Kak! 💐🐼",
     "Sukses buat masa depanmu!",
-    "Jangan lupa istirahat 🤍",
+    "Buketnya aku bawain dulu ya ✨",
     "Kak Hacker keren! 🎀"
   ];
   let sIdx = 0;
   pandaSpeechInterval = setInterval(() => {
     sIdx = (sIdx + 1) % speeches.length;
     speech.textContent = speeches[sIdx];
-  }, 4500);
+  }, 4200);
 
   pandaWalkInterval = setInterval(() => {
     pandaPosX += 2.2 * pandaDir;
@@ -571,32 +609,36 @@ function startWalkingPanda() {
   }, 20);
 }
 
-// Panda ke tengah layar -> "Semangat ya HACKER" -> Membesar nutup layar -> Halaman Thanks
 function triggerPandaEndingTransition() {
+  isEndingTriggered = true;
   if (pandaWalkInterval) clearInterval(pandaWalkInterval);
   if (pandaSpeechInterval) clearInterval(pandaSpeechInterval);
 
   const pandaContainer = document.getElementById("walkingPandaContainer");
   const speech = document.getElementById("pandaSpeech");
+  const heldBouquet = document.getElementById("pandaHeldBouquet");
 
   pandaContainer.style.display = "block";
+  pandaContainer.style.opacity = "1";
   speech.style.transform = "scaleX(1)";
-  speech.textContent = "Semangat ya HACKER! 🐼💖";
+  speech.textContent = "Semangat ya HACKER! Ini buat kamu 💐🐼";
+
+  if (heldBouquet) {
+    heldBouquet.classList.add("visible");
+    heldBouquet.classList.add("presenting");
+  }
 
   const centerX = window.innerWidth / 2 - 45;
   const centerY = -(window.innerHeight / 2 - 55);
 
-  // 1. Bergerak mulus ke tengah layar
   pandaContainer.style.transition = "transform 1.2s cubic-bezier(0.34, 1.56, 0.64, 1)";
-  pandaContainer.style.transform = `translate(${centerX}px, ${centerY}px) scale(1.9)`;
+  pandaContainer.style.transform = `translate(${centerX}px, ${centerY}px) scale(2.1)`;
 
-  // 2. Tahan 1.8 detik agar teks "Semangat ya HACKER!" terbaca, lalu membesar penuh
   setTimeout(() => {
     pandaContainer.style.transition = "transform 1.3s ease-in";
     pandaContainer.style.transform = `translate(${centerX}px, ${centerY}px) scale(34)`;
-  }, 1900);
+  }, 2200);
 
-  // 3. Pindah ke halaman "Thanks ya Kak" dan pudarkan panda
   setTimeout(() => {
     switchStage("finalStage", "thanksStage");
     pandaContainer.style.transition = "opacity 0.7s ease";
@@ -604,8 +646,41 @@ function triggerPandaEndingTransition() {
     setTimeout(() => {
       pandaContainer.style.display = "none";
     }, 750);
-  }, 3200);
+  }, 3500);
 }
+
+
+// ========================================================
+// 9. STAGE 7: PESAN PENUTUP AKHIR (JEDA 4 DETIK SETELAH MENTOK)
+// ========================================================
+function openFinalLetterStage() {
+  playSong("finalSong", 0.65);
+  switchStage("giftStage", "finalStage");
+
+  const target = document.getElementById("finalTypedMessage");
+  const cardBody = document.getElementById("finalCardBody");
+  target.innerHTML = "";
+  let i = 0;
+
+  function typeFinal() {
+    if (i < FINAL_FAREWELL_TEXT.length) {
+      target.innerHTML += FINAL_FAREWELL_TEXT.charAt(i) === "\n" ? "<br>" : FINAL_FAREWELL_TEXT.charAt(i);
+      cardBody.scrollTop = cardBody.scrollHeight;
+      i++;
+      setTimeout(typeFinal, 42);
+    } else {
+      setTimeout(() => {
+        triggerPandaEndingTransition();
+      }, 4000);
+    }
+  }
+  typeFinal();
+}
+
+window.addEventListener("load", () => {
+  initMatrix();
+  renderBouquets();
+});
 
 
 // ========================================================
