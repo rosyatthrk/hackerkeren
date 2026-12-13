@@ -26,10 +26,10 @@ Makasih banyak untuk semua pengalaman, cerita, dan pelajaran berharganya. Makasi
 const ALL_PHOTOS = [
   { src: "./img/foto1.jpg", caption: "DUO INI ✨" },
   { src: "./img/foto2.jpg", caption: "SANG HACKER" },
-  { src: "./img/foto3.jpg", caption: "INTEL EXO" },
+  { src: "./img/foto3.jpg", caption: "INTEL EXO " },
   { src: "./img/foto4.jpg", caption: "KOOR DI TENGAH" },
   { src: "./img/foto5.jpg", caption: "KONTINGEN GABREZZ" },
-  { src: "./img/foto6.jpg", caption: "ALO GYUSS" },
+  { src: "./img/foto6.jpg", caption: "ALO GYUSS 👐🏻" },
   { src: "./img/foto7.jpg", caption: "AKU OSIS" },
   { src: "./img/foto8.jpg", caption: "APEL MEMORIES" },
   { src: "./img/foto9.jpg", caption: "SENYUM ANDALAN CNTK" },
@@ -44,8 +44,8 @@ const ALL_PHOTOS = [
   { src: "./img/foto18.jpg", caption: "POSE ANDALAN ✌️✌️" },
   { src: "./img/foto19.jpg", caption: "YAH DUO INI LAGI " },
   { src: "./img/foto20.jpg", caption: "KONSUM GROUP ??" },
-  { src: "./img/foto22.jpg", caption: "CAPEK YAAA" },
-{ src: "./img/foto23.jpg", caption: "AWWW AWAS AGIT TAKUT DI GIGIT" }
+  { src: "./img/foto22.jpg", caption: "CAPEK YAAA 😮‍💨" },
+{ src: "./img/foto23.jpg", caption: "AWWW AWAS AGIT TAKUT DI GIGIT 🥴" }
 ];
 
 // Teks Auto-Scroll (Setelah Login)
