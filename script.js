@@ -17,7 +17,7 @@ dan aku minta cuma satu sering' live tiktok ya, up story, follwo aku ya biar aku
 
 sapa aku dengan nama "HACKER" ya jangan sebut nama asli.
 
-Ke depannya kita mungkin bakal jadi jauh lebih jarang ketemu, bahkan mungkin nggak akan ketemu.  lagi kecuali karena ketidaksengajaan. Jadi aku juga sudah nggak mau ngarep apa-apa lagi.
+Ke depannya kita mungkin bakal jadi jauh lebih jarang ketemu, bahkan mungkin nggak akan ketemu. lagi kecuali karena ketidaksengajaan. Jadi aku juga sudah nggak mau ngarep apa-apa lagi.
 
 Makasih banyak untuk semua pengalaman, cerita, dan pelajaran berharganya. Makasih untuk semuanya. Tetap jadi Kak Hacker yang hebat ya! 🤍`;
 
@@ -700,7 +700,7 @@ function spawnThankYouPandas() {
     if (pos.left) item.style.left = pos.left;
     if (pos.right) item.style.right = pos.right;
 
-    const text = index % 2 === 0 ? "Ati-ati yen kangen kabari 🐼👋" : "Dadah Kak Hacker! 👋🤍";
+    const text = index % 2 === 0 ? "Hati-Hati yaaaa see youuu 🐼👋" : "Dadah Kak Hacker! 👋🤍";
 
     item.innerHTML = `
       <div class="bg-panda-speech">${text}</div>
