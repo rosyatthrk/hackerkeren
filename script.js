@@ -33,7 +33,7 @@ const ALL_PHOTOS = [
   { src: "./img/foto7.jpg", caption: "AKU OSIS" },
   { src: "./img/foto8.jpg", caption: "APEL MEMORIES" },
   { src: "./img/foto9.jpg", caption: "SENYUM ANDALAN CNTK" },
-  { src: "./img/foto10.jpg", caption: "AWAS AGIT TAKUTDI GIGIT" },
+  { src: "./img/foto10.jpg", caption: "GANGSTERRRRRRRRR" },
   { src: "./img/foto11.jpg", caption: "PERTANDA MAU LULUS NIH" },
   { src: "./img/foto12.jpg", caption: "IHIRRRR" },
   { src: "./img/foto13.jpg", caption: "MECUCU NICH" },
@@ -43,7 +43,9 @@ const ALL_PHOTOS = [
   { src: "./img/foto17.jpg", caption: "HAH!! SORE ISTRI DARI MASA ??" },
   { src: "./img/foto18.jpg", caption: "POSE ANDALAN ✌️✌️" },
   { src: "./img/foto19.jpg", caption: "YAH DUO INI LAGI " },
-  { src: "./img/foto20.jpg", caption: "KONSUM GROUP ??" }
+  { src: "./img/foto20.jpg", caption: "KONSUM GROUP ??" },
+  { src: "./img/foto22.jpg", caption: "CAPEK YAAA" },
+{ src: "./img/foto23.jpg", caption: "AWWW AWAS AGIT TAKUT DI GIGIT" }
 ];
 
 // Teks Auto-Scroll (Setelah Login)
