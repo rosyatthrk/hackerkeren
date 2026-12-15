@@ -9,6 +9,8 @@ const CREDENTIALS = {
 // ✏️ EDIT PESAN TERAKHIR KAMU SENDIRI DI DALAM TANDA BACKTICK (` ... `) DI BAWAH INI:
 const FINAL_FAREWELL_TEXT = `Makasih ya sudah mau buka dan baca semuanya sampai titik ini.
 
+Sebelum itu maaf ga kasih foto yang bagus' foto nya kurang' dan pasti nya kurang lengkap.
+
 Aku mau bilang : setelah ini, aku sudah nggak mau isengin kamu lagi. Bukan karena marah atau kecewa, tapi karena aku sadar kamu butuh ruang seluas-luasnya buat belajar dan fokus mengejar masa depanmu.
 
 jadi aku minta tolong jangan tmbah menarik ya, jangan senyum kalo ketemu, jangan judes juga, pokok nya kalo ketemu tutup muka aja.
@@ -53,7 +55,10 @@ const MONOLOG_LINES = [
   { text: "> ACCESS_GRANTED // Halo AB 5576 MM...", type: "highlight" },
   { text: "Hai, Kak Hacker.", type: "normal" },
   { text: "Gimana ujian praktik senam PJOK hari ini? Pasti capek banget ya fisik sama pikirannya. Istirahat dulu ya sebentar sambil baca tulisan singkat ini.", type: "normal" },
+  { text: "Gila sihh senam mu bangus banget tadi aku tanya pak satsu katanya kelas mu sementara paling bagus baju nya juga keren kamu nya minus nya kalo ga di pojok kanan di belakang jadi susah di lihat.", type: "normal" },  
+  { text: "Gerakan nya paling serasih unik drama nya juga bagus wow sih mengispirasi sih. ", type: "normal" },
   { text: "Dari jauh aku lihat kamu selalu totalitas di setiap hal yang kamu jalanin, termasuk hari ini.", type: "normal" },
+  { text: "Pasti kamu ga liat aku ihirrrrr.", type: "normal" },
   { text: "Sebelum lanjut, ada satu hal kecil yang pengen aku lurusin dulu biar nggak ada yang mengganjal.", type: "normal" },
   {
     text: "Maaf ya, waktu itu aku sempat nggak ngaku. Sebenarnya, cokelat dan susu yang waktu itu ada di motor Vario merah AB 5576 MM sama helm Cargloss-mu... itu dari aku. Maaf karena waktu itu aku belum cukup berani buat bilang jujur.",
