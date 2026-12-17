@@ -705,7 +705,7 @@ function spawnThankYouPandas() {
     if (pos.left) item.style.left = pos.left;
     if (pos.right) item.style.right = pos.right;
 
-    const text = index % 2 === 0 ? "Hati-Hati yaaaa see youuu 🐼👋" : "Dadah Kak Hacker! 👋🤍";
+    const text = index % 2 === 0 ? "Hati-Hati yaaaa LOVE youuu 🐼👋" : "Dadah Kak Hacker! 👋";
 
     item.innerHTML = `
       <div class="bg-panda-speech">${text}</div>
