@@ -2,8 +2,8 @@
 // 1. KONFIGURASI UTAMA (EDIT PESAN & FOTO DI SINI)
 // ========================================================
 const CREDENTIALS = {
-  user: "HACKER",
-  pass: "HACKER"
+  user: "9941",
+  pass: "24"
 };
 
 // ✏️ EDIT PESAN TERAKHIR KAMU SENDIRI DI DALAM TANDA BACKTICK (` ... `) DI BAWAH INI:
@@ -267,7 +267,7 @@ document.getElementById("loginForm").addEventListener("submit", (e) => {
       startAutoScroll();
     }, 900);
   } else {
-    showToast("❌ Akses Ditolak! Username & password yang aku sematin", 2400);
+    showToast("❌ Akses Ditolak! Username induk & password absen", 2400);
   }
 });
 
